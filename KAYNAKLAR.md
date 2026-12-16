@@ -5,7 +5,7 @@ Kaynak: Edebiyat Defteri
 - Hesap 1 görünen adı: Ertürk Mustafa; kullanıcı adı: ert-rkcmustafa
 - Hesap 2 görünen adı: Mustafa Ertürk; kullanıcı adı: mustafaerturk1
 
-Profil URL'leri henüz doğrulanmadı. Kullanıcı adlarından URL tahmin ederek aktarım yapılmaz.
+Doğrulanan profil URL'leri:\n- https://www.edebiyatdefteri.com/uye/ert-rkcmustafa/\n- https://www.edebiyatdefteri.com/uye/mustafaerturk1/\n\nİlk aktarımda yinelenen eserler korunur; otomatik silme/birleştirme yapılmaz.
 
 ## İlk aktarım
 1. İki hesabın herkese açık eser listelerini ve sayfalandırmayı doğrula.
