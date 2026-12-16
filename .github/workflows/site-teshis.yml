@@ -1,6 +1,10 @@
 name: Edebiyat Defteri HTTP teshis
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/site-teshis.yml'
 permissions:
   contents: write
 jobs:
