@@ -1,0 +1,31 @@
+name: Edebiyat Defteri HTTP teshis
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch public pages
+        shell: bash
+        run: |
+          mkdir -p teshis
+          curl -sS -L --max-time 30 -D teshis/robots.headers -o teshis/robots.txt https://www.edebiyatdefteri.com/robots.txt
+          python - <<'PY'
+          import urllib.robotparser
+          r = urllib.robotparser.RobotFileParser()
+          r.parse(open('teshis/robots.txt').read().splitlines())
+          for url in ['https://www.edebiyatdefteri.com/siir/1446784/bir-zamanlar-ona-da-mevsimler-hep-bahardi.html','https://www.edebiyatdefteri.com/uye/ert-rkcmustafa/siirleri/']:
+              if not r.can_fetch('EdebiyatArsivi', url):
+                  raise SystemExit('Robots policy disallows access')
+          PY
+          curl -sS -L --max-time 30 -A EdebiyatArsivi -D teshis/siir.headers -o teshis/siir.html -w '%{http_code}\n' https://www.edebiyatdefteri.com/siir/1446784/bir-zamanlar-ona-da-mevsimler-hep-bahardi.html
+          sleep 3
+          curl -sS -L --max-time 30 -A EdebiyatArsivi -D teshis/liste.headers -o teshis/liste.html -w '%{http_code}\n' https://www.edebiyatdefteri.com/uye/ert-rkcmustafa/siirleri/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-teshis
+          path: teshis/
